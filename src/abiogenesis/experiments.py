@@ -61,31 +61,31 @@ def _score(frames: list[dict[str, Any]], particle_count: int) -> dict[str, float
 def run_survey(
     output_dir: str | Path = "results",
     *,
-    particle_count: int = 24,
+    particle_count: int = 48,
     steps: int = 2400,
-    sample_every: int = 10,
-    seeds: tuple[int, ...] = (17, 29, 43),
-    temperatures: tuple[float, ...] = (0.08, 0.20, 0.40, 0.75),
+    sample_every: int = 20,
+    seeds: tuple[int, ...] = (17, 29, 43, 71),
+    temperatures: tuple[float, ...] = (0.08, 0.25, 0.65),
     frictions: tuple[float, ...] = (0.5, 1.2),
+    electrostatic_strengths: tuple[float, ...] = (0.6, 1.2, 2.0),
 ) -> Path:
     """Run a reproducible survey and save the top three complete trajectories."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     candidates: list[dict[str, Any]] = []
-    total = len(seeds) * len(temperatures) * len(frictions)
+    total = len(seeds) * len(temperatures) * len(frictions) * len(electrostatic_strengths)
     completed = 0
 
-    for temperature in temperatures:
-        for friction in frictions:
-            for seed in seeds:
+    # Scale the box with sqrt(N) to keep initial number density comparable
+    # to the original 24-particle survey rather than silently making the\n    # larger system denser.\n    box_size = 14.0 * (particle_count / 24.0) ** 0.5\n\n    for strength in electrostatic_strengths:\n      for temperature in temperatures:\n        for friction in frictions:\n            for seed in seeds:
                 config = LangevinConfig(
                     particle_count=particle_count,
-                    box_size=14.0,
+                    box_size=box_size,
                     steps=steps,
                     dt=0.002,
                     sample_every=sample_every,
                     seed=seed,
-                    electrostatic_strength=1.2,
+                    electrostatic_strength=strength,
                     screening_length=3.0,
                     initial_speed=0.65,
                     temperature=temperature,
@@ -106,7 +106,8 @@ def run_survey(
                 })
                 completed += 1
                 print(
-                    f"[{completed:02d}/{total:02d}] T={temperature:.2f} "
+                    f"[{completed:02d}/{total:02d}] strength={strength:.2f} "
+                    f"T={temperature:.2f} "
                     f"friction={friction:.2f} seed={seed} "
                     f"score={metrics['score']:.3f}"
                 )
