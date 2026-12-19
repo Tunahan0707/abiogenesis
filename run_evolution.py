@@ -14,8 +14,8 @@ from abiogenesis.evolution_renderer import run_renderer
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evolving artificial-life sandbox")
     parser.add_argument("--population", type=int, default=100)
-    parser.add_argument("--generations", type=int, default=1000,
-                        help="target lineage depth to simulate in fast-forward mode")
+    parser.add_argument("--ticks", type=int, default=100000,
+                        help="number of simulation ticks in headless mode")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--load", type=Path)
     parser.add_argument("--headless", action="store_true",
@@ -25,9 +25,8 @@ def main() -> None:
         WorldConfig(population=args.population, seed=args.seed)
     )
     if args.headless:
-        target = args.generations * 100
-        while world.tick < target and world.agents:
-            world.step(100)
+        while world.tick < args.ticks and world.agents:
+            world.step(min(100, args.ticks - world.tick))
             stats = world.statistics()
             if world.tick % 1000 == 0:
                 print(stats)
