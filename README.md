@@ -4,52 +4,55 @@ An exploratory Python project studying whether simple, general interaction rules
 produce persistent organization and eventually life-like behaviour. It is not a
 scientifically validated model of the origin of terrestrial life.
 
-## Current direction: v0.2 digital physics
+## Start here: run the experiment and watch it
 
-The project is moving from a hand-authored artificial-chemistry model to a minimal
-particle world. Particles have mass, radius, signed charge, position, and velocity.
-The baseline keeps mass and radius identical across particles to isolate charge
-effects. They interact through a short-range repulsive core and a screened charge-like
-force. There are no predefined molecules, bonds, catalysts, templates, or replication
-rules. Clusters and contact lifetimes are measured afterward; measurements do not
-affect the simulation.
+**Windows:** double-click `run_explorer.bat`.
 
-This is an intentionally artificial, dimensionless 2-D world—not real electromagnetism
-or chemistry. See [the architecture and research plan](docs/architecture.md).
+**Linux/macOS:** run `./run_explorer.sh` from this folder.
 
-## Run the new particle experiment
+The launcher creates a local virtual environment, installs the small renderer
+dependency, runs a reproducible parameter survey, ranks candidate trajectories
+with a transparent heuristic, and opens the interactive viewer.
 
-Python 3.10+; no third-party dependencies.
+Controls: Space pause/play; Left/Right step; Up/Down playback speed; 1–3 switch
+between shortlisted runs; T trails; C contact lines; R restart; Esc quit.
+
+To reopen saved results without rerunning the survey:
 
 ```bash
-python run_physics.py
+python run_explorer.py --skip-experiments
 ```
 
-Writes `physics_results.csv`.
+The first survey tests 24 particles across 24 combinations of temperature,
+friction, and random seed. The viewer presents the three highest-scoring runs.
+The score is only a viewing heuristic based on nontrivial clustering, persistent
+contacts, and instantaneous bound-pair proxies. It is not a definition of life,
+fitness, or replication. Inspect the raw behaviour rather than treating the
+ranking as a scientific conclusion.
 
-## Tests
+## Model
+
+Particles move in a 2-D periodic square. They share mass and radius and carry
+one of two signed charge values. Interactions consist of a short-range repulsive
+core and an artificial screened charge-like interaction. There are no encoded
+molecules, bonds, catalysts, templates, or replication rules.
+
+The stochastic engine adds a Langevin heat bath: friction plus Gaussian thermal
+kicks linked by the fluctuation-dissipation relation. It uses seeded
+pseudorandomness, so an identical seed reproduces a trajectory. This is a
+stochastic mathematical model, not hardware true randomness or quantum mechanics.
+
+This is an intentionally artificial, dimensionless world—not real
+electromagnetism, chemistry, or a model of terrestrial abiogenesis.
+
+## Development
+
+Python 3.10+.
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Stochastic particle experiment (v0.3)
-
-The stochastic engine reuses the v0.2 particle interactions and adds one
-mechanism: a Langevin heat bath (friction plus Gaussian thermal kicks).
-It runs on an ordinary computer and uses a seeded pseudorandom generator;
-the same seed reproduces a trajectory. This is stochastic modelling, not
-quantum mechanics or hardware true randomness.
-
-```bash
-python run_stochastic.py
-```
-
-See [stochastic dynamics and experiments](docs/stochastic-dynamics.md).
-The deterministic v0.2 engine remains available as a control.
-
-## Previous baseline
-
-The original binary-string ligation experiment remains in `src/abiogenesis/model.py`
-and can still be run with `python run_simulation.py`. Treat it as a separate v0.1
-baseline; its hand-authored catalytic rule is not part of the new particle world.
+The deterministic v0.2 engine remains available through `python run_physics.py`.
+The original binary-string v0.1 baseline remains available through
+`python run_simulation.py`.
