@@ -8,7 +8,7 @@ scientifically validated model of the origin of terrestrial life.
 
 **Windows:** double-click `run_explorer.bat`.
 
-**Linux/macOS:** run `./run_explorer.sh` from this folder.
+**Linux/macOS:** run `bash run_explorer.sh` from this folder.
 
 The launcher creates a local virtual environment, installs the small renderer
 dependency, runs a reproducible parameter survey, ranks candidate trajectories
