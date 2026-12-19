@@ -82,13 +82,13 @@ class ExperimentViewer:
                     if dx * dx + dy * dy <= threshold * threshold:
                         pygame.draw.line(
                             self.screen, (65, 75, 101),
-                            (ox + a[0] * scale, oy + a[1] * scale),
-                            (ox + b[0] * scale, oy + b[1] * scale), 1
+                            (int(ox + a[0] * scale), int(oy + a[1] * scale)),
+                            (int(ox + b[0] * scale), int(oy + b[1] * scale)), 1
                         )
 
         for i, particle in enumerate(frame["particles"]):
             x, y, vx, vy, charge, radius = particle
-            point = (ox + x * scale, oy + y * scale)
+            point = (int(ox + x * scale), int(oy + y * scale))
             if self.show_trails:
                 self.trails[i].append(point)
                 if len(self.trails[i]) > 180:
@@ -103,7 +103,7 @@ class ExperimentViewer:
         # A subtle border marks the periodic simulation domain.
         pygame.draw.rect(
             self.screen, (79, 91, 119),
-            pygame.Rect(ox, oy, cfg["box_size"] * scale, cfg["box_size"] * scale), 1
+            pygame.Rect(int(ox), int(oy), int(cfg["box_size"] * scale), int(cfg["box_size"] * scale)), 1
         )
 
         self.draw_text("DIGITAL ABIogenesis / STOCHASTIC WORLD", 25, 22, font=self.large)
