@@ -59,3 +59,42 @@ python -m unittest discover -s tests -v
 The deterministic v0.2 engine remains available through `python run_physics.py`.
 The original binary-string v0.1 baseline remains available through
 `python run_simulation.py`.
+
+
+## Evolving artificial life (experimental branch)
+
+This branch adds a separate continuous-generation ecosystem with inheritable
+small neural controllers. Agents sense nearby food, nearby agents, the previous
+signal emitted by a neighbour, their own energy, and a noise input. Their
+controller produces turning, movement, a scalar signal, and a reproduction
+tendency. Survival and reproduction depend on energy; no behaviour is assigned
+a fitness score. Children inherit controller genomes with random mutations.
+
+### Run on Windows
+
+```powershell
+python -m pip install -r requirements-renderer.txt
+python run_evolution.py
+```
+
+Or double-click `run_evolution.bat`.
+
+### God-mode controls
+
+- Click an agent to inspect its lineage, energy, age and offspring.
+- Click empty ground to add food; right-click to add a larger food patch.
+- `SPACE`: pause/resume; Up/Down: simulation speed.
+- `G`: introduce a new agent; `E`: give selected agent energy.
+- `M`: mutate selected genome.
+- `1` / `2`: reduce / increase food regrowth.
+- `3`: increase mutation rate; `S`: save; `R`: restart; `T`: toggle signal rings.
+
+Interventions are recorded separately from ordinary simulation events.
+Saved worlds can be reopened with `python run_evolution.py --load evolution_world.json`.
+A headless run can be started with `python run_evolution.py --headless --ticks 100000`.
+
+**Interpretation note:** the displayed generation is lineage depth (number of
+parent-child steps), not a synchronized global generation. This model currently
+has simple feed-forward neural controllers, no persistent internal memory,
+and no evidence of consciousness or general intelligence. It is an artificial
+selection experiment; it does not simulate all of biological evolution.
