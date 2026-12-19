@@ -1,41 +1,61 @@
-# Digital Abiogenesis
+# Digital Abiogenesis / Artificial Universe
 
-A small Python artificial-chemistry sandbox for exploring whether simple molecular interaction rules can produce catalytic organization. This is an educational toy model, **not** a scientifically validated account of the origin of life.
+An exploratory Python project studying whether simple, general interaction rules can
+produce persistent organization and eventually life-like behaviour. It is not a
+scientifically validated model of the origin of terrestrial life.
 
-## v0.1 model
+## Start here: run the experiment and watch it
 
-- Molecules are binary strings; the initial pool contains only single-bit monomers (0 and 1).
-- The environment continuously feeds monomers into the system (open matter system).
-- Molecules can decay.
-- Two molecules can ligate: A + B -> AB.
-- Ligation occurs spontaneously at a low baseline probability.
-- A molecule can catalyse ligation when its complete sequence occurs in the proposed product. The catalyst remains in the pool and is not consumed.
-- Reactions consume energy; energy is replenished at a fixed rate.
-- There is no hard-coded replicator, copy operation, replication motif, fitness score, or mutation mechanism.
+**Windows:** double-click `run_explorer.bat`.
 
-The catalytic rule is deliberately simple and artificial. It lets us test whether catalytic interactions can arise under a uniform rule, but it does not establish that real prebiotic chemistry behaves this way. This version does not yet include cleavage, spatial structure, molecular folding, realistic reaction kinetics, or empirically grounded chemistry.
+**Linux/macOS:** run `bash run_explorer.sh` from this folder.
 
-## Run
+The launcher creates a local virtual environment, installs the small renderer
+dependency, runs a reproducible parameter survey, ranks candidate trajectories
+with a transparent heuristic, and opens the interactive viewer.
 
-Python 3.10+; no third-party dependencies.
+Controls: Space pause/play; Left/Right step; Up/Down playback speed; 1–3 switch
+between shortlisted runs; T trails; C contact lines; R restart; Esc quit.
+
+To reopen saved results without rerunning the survey:
 
 ```bash
-python run_simulation.py
+python run_explorer.py --skip-experiments
 ```
 
-The run writes results.csv in the working directory.
+The expanded survey tests 48 particles across 72 combinations: three interaction
+strengths, three temperatures, two friction values, and four random seeds. The
+box grows with the square root of particle count to keep the initial number
+density comparable to the earlier 24-particle experiment. Each run lasts 2,400
+steps; the viewer presents the three highest-scoring trajectories.
+The score is only a viewing heuristic based on nontrivial clustering, persistent
+contacts, and instantaneous bound-pair proxies. It is not a definition of life,
+fitness, or replication. Inspect the raw behaviour rather than treating the
+ranking as a scientific conclusion.
 
-## Tests
+## Model
+
+Particles move in a 2-D periodic square. They share mass and radius and carry
+one of two signed charge values. Interactions consist of a short-range repulsive
+core and an artificial screened charge-like interaction. There are no encoded
+molecules, bonds, catalysts, templates, or replication rules.
+
+The stochastic engine adds a Langevin heat bath: friction plus Gaussian thermal
+kicks linked by the fluctuation-dissipation relation. It uses seeded
+pseudorandomness, so an identical seed reproduces a trajectory. This is a
+stochastic mathematical model, not hardware true randomness or quantum mechanics.
+
+This is an intentionally artificial, dimensionless world—not real
+electromagnetism, chemistry, or a model of terrestrial abiogenesis.
+
+## Development
+
+Python 3.10+.
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Next scientific questions
-
-1. Does the system form persistent catalytic relationships, or are catalytic events isolated?
-2. Do reaction networks become autocatalytic, rather than merely containing one-off catalysts?
-3. How sensitive are outcomes to feed rate, decay, energy supply, and chain-length limits?
-4. Can a copying-like process emerge from reaction networks without adding a copy rule?
-
-Results should be evaluated across many random seeds, not a single run.
+The deterministic v0.2 engine remains available through `python run_physics.py`.
+The original binary-string v0.1 baseline remains available through
+`python run_simulation.py`.

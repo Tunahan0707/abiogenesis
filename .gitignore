@@ -1,0 +1,6 @@
+.venv/
+results/
+__pycache__/
+*.py[cod]
+physics_results.csv
+stochastic_results.csv
