@@ -20,6 +20,8 @@ def main() -> None:
     print(f"Final cluster count:   {final['cluster_count']}")
     print(f"Persistent contacts:   {final['persistent_contacts']}")
     print(f"Longest contact:       {final['max_contact_duration']} steps")
+    print(f"Instant bound pairs:   {final['bound_pair_count']}")
+    print(f"Largest bound cluster: {final['largest_bound_cluster']}")
     write_history(history, "physics_results.csv")
     print("Time series saved to physics_results.csv")
 
