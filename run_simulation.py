@@ -1,5 +1,10 @@
 """Run the default digital abiogenesis experiment."""
 from collections import Counter
+from pathlib import Path
+import sys
+
+# Support running directly from a fresh clone without installing the package.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from abiogenesis.model import Config, Simulation, write_csv
 
@@ -33,12 +38,12 @@ def main() -> None:
     else:
         print(f"First catalysed ligation: step {simulation.first_catalysed_step}")
 
-    print("\nMost common molecules:")
+    print("\\nMost common molecules:")
     for molecule, count in Counter(simulation.population).most_common(12):
         print(f"  {molecule:<12} x{count}")
 
     write_csv(history, "results.csv")
-    print("\nTime series saved to results.csv")
+    print("\\nTime series saved to results.csv")
 
 
 if __name__ == "__main__":
