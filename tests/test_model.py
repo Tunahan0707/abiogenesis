@@ -1,4 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from abiogenesis.model import Config, Simulation
 
@@ -15,6 +19,7 @@ class SimulationTests(unittest.TestCase):
         sim.config = Config(
             initial_monomers=10,
             spontaneous_ligation_probability=1.0,
+            max_reaction_probability=1.0,
             catalytic_bonus=0.0,
             reaction_trials_per_step=1,
         )
