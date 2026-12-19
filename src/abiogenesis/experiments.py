@@ -1,4 +1,4 @@
-"""Run a small parameter survey and retain the most structurally interesting runs.
+"""Run a multi-axis parameter survey and retain interesting trajectories.
 
 The ranking is an exploratory viewing heuristic, not a definition of life or
 a scientific fitness function. All raw candidate scores are written to JSON.
@@ -76,8 +76,7 @@ def run_survey(
     total = len(seeds) * len(temperatures) * len(frictions) * len(electrostatic_strengths)
     completed = 0
 
-    # Scale the box with sqrt(N) to keep initial number density comparable
-    # to the original 24-particle survey rather than silently making the\n    # larger system denser.\n    box_size = 14.0 * (particle_count / 24.0) ** 0.5\n\n    for strength in electrostatic_strengths:\n      for temperature in temperatures:\n        for friction in frictions:\n            for seed in seeds:
+    # Scale the box with sqrt(N) to preserve the original number density.\n    box_size = 14.0 * (particle_count / 24.0) ** 0.5\n\n    for strength in electrostatic_strengths:\n        for temperature in temperatures:\n            for friction in frictions:\n                for seed in seeds:
                 config = LangevinConfig(
                     particle_count=particle_count,
                     box_size=box_size,
