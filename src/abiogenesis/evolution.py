@@ -207,7 +207,7 @@ class EvolutionWorld:
         for agent in snapshot:
             agent.age += 1
             food_dx, food_dy = self._nearest_food(agent)
-            near, other_dx, other_dy, other_signal = self._nearest_agent(agent, snapshot)
+            other_dx, other_dy, other_signal = self._nearest_agent(agent, snapshot)
             inputs = [
                 1.0, food_dx, food_dy, other_dx, other_dy,
                 other_signal, min(1.0, agent.energy / 4.0),
