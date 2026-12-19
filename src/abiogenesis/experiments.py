@@ -76,40 +76,46 @@ def run_survey(
     total = len(seeds) * len(temperatures) * len(frictions) * len(electrostatic_strengths)
     completed = 0
 
-    # Scale the box with sqrt(N) to preserve the original number density.\n    box_size = 14.0 * (particle_count / 24.0) ** 0.5\n\n    for strength in electrostatic_strengths:\n        for temperature in temperatures:\n            for friction in frictions:\n                for seed in seeds:
-                config = LangevinConfig(
-                    particle_count=particle_count,
-                    box_size=box_size,
-                    steps=steps,
-                    dt=0.002,
-                    sample_every=sample_every,
-                    seed=seed,
-                    electrostatic_strength=strength,
-                    screening_length=3.0,
-                    initial_speed=0.65,
-                    temperature=temperature,
-                    friction=friction,
-                    persistent_contact_steps=80,
-                )
-                sim = LangevinPhysics.create(config)
-                frames = [_frame(sim)]
-                for step in range(1, steps + 1):
-                    sim.advance()
-                    if step % sample_every == 0 or step == steps:
-                        frames.append(_frame(sim))
-                metrics = _score(frames, particle_count)
-                candidates.append({
-                    "config": asdict(config),
-                    "metrics": metrics,
-                    "frames": frames,
-                })
-                completed += 1
-                print(
-                    f"[{completed:02d}/{total:02d}] strength={strength:.2f} "
-                    f"T={temperature:.2f} "
-                    f"friction={friction:.2f} seed={seed} "
-                    f"score={metrics['score']:.3f}"
-                )
+    # Scale the box with sqrt(N) to preserve the original number density.
+    box_size = 14.0 * (particle_count / 24.0) ** 0.5
+
+    for strength in electrostatic_strengths:
+        for temperature in temperatures:
+            for friction in frictions:
+                for seed in seeds:
+                    config = LangevinConfig(
+                        particle_count=particle_count,
+                        box_size=box_size,
+                        steps=steps,
+                        dt=0.002,
+                        sample_every=sample_every,
+                        seed=seed,
+                        electrostatic_strength=strength,
+                        screening_length=3.0,
+                        initial_speed=0.65,
+                        temperature=temperature,
+                        friction=friction,
+                        persistent_contact_steps=80,
+                    )
+                    sim = LangevinPhysics.create(config)
+                    frames = [_frame(sim)]
+                    for step in range(1, steps + 1):
+                        sim.advance()
+                        if step % sample_every == 0 or step == steps:
+                            frames.append(_frame(sim))
+                    metrics = _score(frames, particle_count)
+                    candidates.append({
+                        "config": asdict(config),
+                        "metrics": metrics,
+                        "frames": frames,
+                    })
+                    completed += 1
+                    print(
+                        f"[{completed:02d}/{total:02d}] strength={strength:.2f} "
+                        f"T={temperature:.2f} "
+                        f"friction={friction:.2f} seed={seed} "
+                        f"score={metrics['score']:.3f}"
+                    )
 
     candidates.sort(key=lambda item: item["metrics"]["score"], reverse=True)
     index = {
