@@ -1,3 +1,4 @@
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -38,5 +39,4 @@ class LangevinDynamicsTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    import math
     unittest.main()
