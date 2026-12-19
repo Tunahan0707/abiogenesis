@@ -37,7 +37,10 @@ def _score(frames: list[dict[str, Any]], particle_count: int) -> dict[str, float
     largest = [f["largest_cluster"] / particle_count for f in frames]
     # A large cluster is interesting, but a single system-wide clump is not
     # automatically considered better than several persistent substructures.
-    organization = sum(min(x, 0.72) for x in largest) / len(largest)
+    # Prefer an intermediate cluster fraction; a single system-wide clump is
+    # not automatically rewarded over several smaller persistent structures.
+    organization = sum(max(0.0, 1.0 - abs(x - 0.45) / 0.55)
+                       for x in largest) / len(largest)
     persistence = sum(
         min(f["persistent_contacts"] / max(1, particle_count), 1.0)
         for f in frames
