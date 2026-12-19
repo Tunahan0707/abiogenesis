@@ -33,6 +33,21 @@ Writes `physics_results.csv`.
 python -m unittest discover -s tests -v
 ```
 
+## Stochastic particle experiment (v0.3)
+
+The stochastic engine reuses the v0.2 particle interactions and adds one
+mechanism: a Langevin heat bath (friction plus Gaussian thermal kicks).
+It runs on an ordinary computer and uses a seeded pseudorandom generator;
+the same seed reproduces a trajectory. This is stochastic modelling, not
+quantum mechanics or hardware true randomness.
+
+```bash
+python run_stochastic.py
+```
+
+See [stochastic dynamics and experiments](docs/stochastic-dynamics.md).
+The deterministic v0.2 engine remains available as a control.
+
 ## Previous baseline
 
 The original binary-string ligation experiment remains in `src/abiogenesis/model.py`
