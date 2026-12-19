@@ -8,10 +8,11 @@ scientifically validated model of the origin of terrestrial life.
 
 The project is moving from a hand-authored artificial-chemistry model to a minimal
 particle world. Particles have mass, radius, signed charge, position, and velocity.
-They interact through a short-range repulsive core and a screened charge-like force.
-There are no predefined molecules, bonds, catalysts, templates, or replication rules.
-Clusters and contact lifetimes are measured afterward; the measurements do not affect
-the simulation.
+The baseline keeps mass and radius identical across particles to isolate charge
+effects. They interact through a short-range repulsive core and a screened charge-like
+force. There are no predefined molecules, bonds, catalysts, templates, or replication
+rules. Clusters and contact lifetimes are measured afterward; measurements do not
+affect the simulation.
 
 This is an intentionally artificial, dimensionless 2-D world—not real electromagnetism
 or chemistry. See [the architecture and research plan](docs/architecture.md).
