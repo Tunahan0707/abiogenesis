@@ -23,8 +23,11 @@ To reopen saved results without rerunning the survey:
 python run_explorer.py --skip-experiments
 ```
 
-The first survey tests 24 particles across 24 combinations of temperature,
-friction, and random seed. The viewer presents the three highest-scoring runs.
+The expanded survey tests 48 particles across 72 combinations: three interaction
+strengths, three temperatures, two friction values, and four random seeds. The
+box grows with the square root of particle count to keep the initial number
+density comparable to the earlier 24-particle experiment. Each run lasts 2,400
+steps; the viewer presents the three highest-scoring trajectories.
 The score is only a viewing heuristic based on nontrivial clustering, persistent
 contacts, and instantaneous bound-pair proxies. It is not a definition of life,
 fitness, or replication. Inspect the raw behaviour rather than treating the
