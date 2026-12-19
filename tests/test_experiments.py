@@ -17,6 +17,8 @@ class ExperimentSurveyTests(unittest.TestCase):
         self.assertEqual(first, _score(frames, 10))
         self.assertGreaterEqual(first["score"], 0.0)
         self.assertLessEqual(first["score"], 1.0)
+        total_clump = _score([{"largest_cluster": 10, "persistent_contacts": 0, "bound_pairs": []}], 10)
+        self.assertGreater(first["organization"], total_clump["organization"])
 
     def test_small_survey_writes_replayable_shortlist(self):
         with tempfile.TemporaryDirectory() as temp:
