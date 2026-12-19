@@ -12,15 +12,31 @@ class DigitalPhysicsTests(unittest.TestCase):
         b = DigitalPhysics.create(PhysicsConfig(particle_count=8, seed=3))
         self.assertEqual(a.particles, b.particles)
 
+    def test_baseline_particles_share_mass_and_radius(self):
+        sim = DigitalPhysics.create(PhysicsConfig(particle_count=12, seed=8))
+        self.assertEqual({p.mass for p in sim.particles}, {1.0})
+        self.assertEqual({p.radius for p in sim.particles}, {0.42})
+
     def test_initial_charge_is_neutral(self):
         sim = DigitalPhysics.create(PhysicsConfig(particle_count=12, seed=8))
         self.assertAlmostEqual(sum(p.charge for p in sim.particles), 0.0)
 
-    def test_total_force_is_pairwise_balanced(self):
+    def test_total_momentum_force_is_pairwise_balanced(self):
         sim = DigitalPhysics.create(PhysicsConfig(particle_count=8, seed=4))
         forces, _ = sim.forces_and_potential()
         self.assertAlmostEqual(sum(f[0] for f in forces), 0.0, places=9)
         self.assertAlmostEqual(sum(f[1] for f in forces), 0.0, places=9)
+
+    def test_close_opposite_charges_can_form_an_energy_bound_pair(self):
+        sim = DigitalPhysics.create(PhysicsConfig(particle_count=2, seed=12))
+        a, b = sim.particles
+        a.x, a.y, a.vx, a.vy, a.charge = 5.0, 5.0, 0.0, 0.0, 1.0
+        b.x, b.y, b.vx, b.vy, b.charge = 6.0, 5.0, 0.0, 0.0, -1.0
+        self.assertEqual(sim.bound_pairs(), {(0, 1)})
+
+    def test_zero_charge_interaction_has_no_energy_bound_pairs(self):
+        sim = DigitalPhysics.create(PhysicsConfig(particle_count=12, electrostatic_strength=0.0, seed=11))
+        self.assertEqual(sim.bound_pairs(), set())
 
     def test_cluster_measurement_partitions_all_particles(self):
         sim = DigitalPhysics.create(PhysicsConfig(particle_count=12, seed=5))
