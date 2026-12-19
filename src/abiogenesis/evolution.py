@@ -32,7 +32,7 @@ class Food:
     y: float
     amount: float = 1.0
     capacity: float = 1.0
-    regrowth: float = 0.002
+    regrowth: float = 0.008
 
 
 @dataclass
