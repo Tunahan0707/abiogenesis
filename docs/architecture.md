@@ -31,6 +31,10 @@ Particles have:
 - radius: sets the scale of the repulsive core;
 - position and velocity: define the dynamical state.
 
+To isolate the effect of charge, the v0.2 baseline gives every particle the same
+mass and radius. Those values are configurable, but particle-to-particle mass/radius
+heterogeneity is deferred to controlled follow-up experiments.
+
 There are exactly two charge classes (+1 and -1), with equal counts at initialization
 so the starting system is electrically neutral in the model. This is a deliberately
 small alphabet of primitive properties, not a claim that real matter has two particle
@@ -63,19 +67,28 @@ is a numerical error to monitor, not a physical energy source or sink.
 
 ### Emergent-structure measurement
 
-A cluster is computed after each sampled step as a connected component in a graph
-whose edges connect particles closer than a fixed multiple of their summed radii.
-This threshold is an operational measurement convention, not a bond in the dynamics.
-Pair-contact durations are also tracked to distinguish fleeting proximity from
-persistent association. Track cluster count, largest cluster, particles in clusters,
-active and persistent contacts, kinetic energy, potential energy, and total energy.
+A geometric cluster is a connected component in a graph whose edges connect particles
+closer than a fixed multiple of their summed radii. This is a proximity measure, not
+a bond. Pair-contact durations distinguish fleeting proximity from persistent
+geometric contact.
+
+A second, stricter observable marks a nearby pair as instantaneously bound when its
+relative kinetic energy plus pair potential is below a negative threshold. In a
+many-particle system this two-body energy is not conserved because other particles
+can exchange energy with the pair. It is therefore a diagnostic proxy, not a literal
+bond or permanent molecular identity.
+
+Track geometric cluster sizes, contact lifetimes, bound-pair counts, largest bound
+cluster, kinetic energy, potential energy, and total energy. Validate every structural
+metric against the zero-charge control.
 
 ## Roadmap and gates
 
 ### Phase 0 — verify the engine
 
-- Unit tests: reproducible initialization, neutral starting charge, pair-force
-  momentum balance, periodic bounds, cluster partition, short-run energy drift.
+- Unit tests: reproducible initialization, neutral starting charge, shared baseline
+  mass/radius, pair-force momentum balance, periodic bounds, cluster partition,
+  short-run energy drift, and bound-pair control cases.
 - Run a small seed sweep and inspect whether numerical instability occurs.
 - Do not interpret clustering until the energy and force checks pass.
 
@@ -83,8 +96,9 @@ active and persistent contacts, kinetic energy, potential energy, and total ener
 
 - Sweep charge strength, screening length, initial speed, density, and seeds.
 - Compare electrostatic strength zero against nonzero as a control.
-- Measure cluster-size distributions and contact persistence, not just the largest
-  cluster in one final frame.
+- Measure cluster-size distributions, contact persistence, and instantaneous bound
+  pairs—not just the largest cluster in one final frame.
+- Geometric contacts can occur without attraction; do not equate proximity with binding.
 - Distinguish transient collisions from long-lived aggregates.
 
 ### Phase 2 — open environment
